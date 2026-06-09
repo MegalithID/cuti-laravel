@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CutiController;
 use App\Http\Controllers\DokumenPegawaiController;
 use App\Http\Controllers\MasterGajiController;
+use App\Http\Controllers\PenilaianController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -39,6 +40,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/dokumen', [DokumenPegawaiController::class, 'store'])->name('dokumen.store');
     Route::get('/dokumen/{id}', [DokumenPegawaiController::class, 'show'])->name('dokumen.show');
     Route::delete('/dokumen/{id}', [DokumenPegawaiController::class, 'destroy'])->name('dokumen.destroy');
+    Route::get('/bawahan-saya', [PenilaianController::class, 'indexBawahan'])->name('penilaian.bawahan');
+    Route::get('/penilaian/create/{user_id}', [PenilaianController::class, 'create'])->name('penilaian.create');
+    Route::post('/penilaian/store/{user_id}', [PenilaianController::class, 'store'])->name('penilaian.store');
+    Route::get('/laporan-penilaian', [PenilaianController::class, 'laporanSdm'])->name('penilaian.laporan_sdm');
+    Route::get('/penilaian/{id}', [PenilaianController::class, 'show'])->name('penilaian.show');
 
     Route::middleware(['role:sdm,super_admin'])->group(function () {
         Route::get('/users', [UserController::class, 'index'])->name('user.index');
@@ -59,5 +65,6 @@ Route::middleware('auth')->group(function () {
         Route::put('/users/{id}/master-gaji', [MasterGajiController::class, 'update'])->name('master_gaji.update');
         
         Route::post('/users/{id}/dokumen', [UserController::class, 'storeDokumen'])->name('user.dokumen.store');
+        
     });
 });

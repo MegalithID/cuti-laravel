@@ -35,7 +35,7 @@
         <tbody>
             @forelse ($cutis as $index => $cuti)
                 <tr style="border-bottom: 1px solid #eee;">
-                    <td style="padding: 12px; vertical-align: top;">{{ $index + 1 }}</td>
+                    <td style="padding: 12px; vertical-align: top;">{{ $cutis->firstItem() + $index }}</td>
 
                     @if(!$isRiwayat)
                         <td style="padding: 12px; vertical-align: top; font-weight: bold;">{{ $cuti->user->name ?? '-' }}</td>
@@ -185,6 +185,13 @@
             @endforelse
         </tbody>
     </table>
+
+    @if ($cutis->hasPages())
+        <div style="padding: 15px; background-color: #fcfcfc; border-top: 1px solid #edf2f7; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px;">
+            {{ $cutis->links() }}
+        </div>
+    @endif
+
 </div>
 
 <div id="modalPengganti" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 9999; justify-content: center; align-items: center;">

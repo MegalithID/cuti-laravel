@@ -114,7 +114,8 @@ class CutiController extends Controller
     
     public function riwayat()
     {
-        $cutis = Cuti::where('user_id', Auth::id())->orderBy('created_at', 'desc')->get();
+        // Ubah get() menjadi paginate(10)
+        $cutis = Cuti::where('user_id', Auth::id())->orderBy('created_at', 'desc')->paginate(10);
         $isRiwayat = true; 
         return view('cuti.index', compact('cutis', 'isRiwayat'));
     }
@@ -131,15 +132,13 @@ class CutiController extends Controller
         $isRiwayat = false;
 
         if (in_array($user->role, ['super_admin', 'direktur'])) {
-            $cutis = Cuti::with('user')->orderBy('created_at', 'desc')->get();
+            $cutis = Cuti::with('user')->orderBy('created_at', 'desc')->paginate(10); // <--- Ubah jadi paginate(10)
         } elseif (in_array($user->role, ['kanit', 'kasi', 'kabag'])) {
-            $cutis = Cuti::with('user')->where('approver_id', $user->id)->where('status', 'menunggu_atasan')->orderBy('created_at', 'desc')->get();
+            $cutis = Cuti::with('user')->where('approver_id', $user->id)->where('status', 'menunggu_atasan')->orderBy('created_at', 'desc')->paginate(10); // <--- Ubah jadi paginate(10)
         } elseif ($user->role === 'sdm') {
-            $cutis = Cuti::with('user')->whereIn('status', ['menunggu_sdm', 'disetujui'])->orderBy('created_at', 'desc')->get();
+            $cutis = Cuti::with('user')->whereIn('status', ['menunggu_sdm', 'disetujui'])->orderBy('created_at', 'desc')->paginate(10); // <--- Ubah jadi paginate(10)
         }
 
-        // --- TAMBAHAN BARU: Ambil data user aktif dikelompokkan per Unit Kerja ---
-        // --- TAMBAHAN BARU: Ambil data user aktif dikelompokkan per Atasan Langsung ---
         $bawahanByAtasan = User::select('id', 'name', 'posisi', 'atasan_id')
                             ->whereNotNull('atasan_id')
                             ->orderBy('name', 'asc')

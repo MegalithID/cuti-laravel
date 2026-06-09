@@ -129,6 +129,15 @@
 
             @if(in_array(Auth::user()->role, ['sdm', 'super_admin']))
                 <a href="{{ route('user.index') }}">Manajemen Pegawai (User)</a>
+                <a href="{{ route('penilaian.laporan_sdm') }}" class="nav-link">
+                    Laporan Penilaian Kinerja
+                </a>
+            @endif
+
+            @if(Auth::user()->bawahan()->count() > 0)
+            <a href="{{ route('penilaian.bawahan') }}" class="nav-link">
+               Penilaian Staf / Bawahan Saya
+            </a>
             @endif
         </div>
 
